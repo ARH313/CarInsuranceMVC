@@ -1,0 +1,29 @@
+﻿@model IEnumerable<CarInsurance.Models.AdminQuoteVM>
+
+@{
+    ViewBag.Title = "All Quotes";
+}
+
+<h2>All Quotes</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>First</th>
+            <th>Last</th>
+            <th>Email</th>
+            <th class="text-end">Quote</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.FirstName</td>
+                <td>@row.LastName</td>
+                <td>@row.EmailAddress</td>
+                <td class="text-end">@row.Quote.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
